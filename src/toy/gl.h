@@ -3,6 +3,8 @@
 #define TOY_GL_H
 #include <SDL.h>
 #include <SDL_opengl.h>
+#undef near                 /* macros of the Windows headers */
+#undef far
 /* OpenGL 1.x entry points have no typedefs in the extension header */
 typedef void (APIENTRY *PFNGLDRAWARRAYSPROC)(GLenum,GLint,GLsizei);
 typedef void (APIENTRY *PFNGLGENTEXTURESPROC)(GLsizei,GLuint*);
