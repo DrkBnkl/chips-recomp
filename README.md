@@ -1,20 +1,113 @@
-# Chip's Challenge (Atari Lynx): a complete decompilation
+# Chip's Challenge: native port for macOS, Steam Deck and Windows
 
-The whole game as readable C. No translated machine code, no CPU core, no emulation in the program.
+An unofficial port of the Atari Lynx game *Chip's Challenge* that runs as a normal program, with a 3D view, saved
+games, rewind and more. The whole game was rewritten as readable C: no translated machine code and no emulation.
 
-**This repository contains no game data.** Levels, graphics, music, English texts and tables come at run time from your own
-copy of the ROM, which is not included.
+> **You need your own copy of the game to play.** The downloads contain no levels, graphics, music or texts of the original
+> game. Without a ROM file of the **Atari Lynx version (USA, Europe)** there is nothing to play.
+> See [What you need](#what-you-need).
 
-This is an unofficial project, not affiliated with or endorsed by the rights holders. Names and trademarks belong to their owners.
+- [What is new compared with the Lynx](#what-is-new-compared-with-the-lynx)
+- [What you need](#what-you-need)
+- [Installing and starting](#installing-and-starting)
+- [Known limits](#known-limits)
+- [Controls](#controls)
+- [Languages](#languages)
+- [Saved games](#saved-games)
+- [Building it yourself](#building-it-yourself)
 
-## Building and starting
+## What is new compared with the Lynx
 
-- macOS: `brew install sdl2`, then `make`
-- Linux: C compiler and SDL2 development package, then `make`
-- Start: `./chips /path/to/chips.lnx` (or put the ROM next to it as `game.lnx`)
-- Or start without an argument and drag the ROM into the window
-- `packaging/release.sh` (on Linux) and `packaging/release-on-mac.sh` (on a Mac) build packages for macOS and Linux/Steam Deck
-- Windows: `packaging/release-windows.sh` cross-compiles on a Mac; the GitHub workflow "Windows" builds the same program on a Windows machine
+### Picture
+
+- **"3D pixels":** the original figures and tiles as small 3D models, made from the original pixels in the original
+  colours, with light, shadows, smooth movement and effects such as splashes and sparks.
+- **Larger playfield:** about 15 × 13 tiles instead of 9 × 9.
+- **Original graphics** at any time with Tab (gamepad: Y).
+- Camera angle, view distance and quality can be changed; full screen.
+
+### Playing
+
+- **Saving instead of codes:** the game saves by itself and continues exactly where you stopped, even in the middle of a
+  level. There are also three slots of your own. The old codes still work.
+- **Rewind:** undo up to five minutes, or back to the start of the level, even after an accident.
+- **Level map:** the whole level at a glance while the game stands still.
+- **Level selection:** all 144 levels with name and best remaining time, open up to the highest one reached.
+
+### Convenience
+
+- Menus and short messages in German, English, French, Spanish and Italian
+- Keys and gamepad buttons can be changed; vibration
+- On Linux and the Steam Deck: a script that adds the game to Steam, with artwork made from your ROM
+
+### What stays the same
+
+The rules and levels are those of the Lynx version. An automatic test played the original and this version side by side with
+the same input, in the original graphics: 149 levels, about 100,000 pictures, no difference. The few deliberate
+deviations are listed in the [documentation](DOCUMENTATION.md#deliberate-deviations-from-the-original).
+
+## What you need
+
+### 1. The game
+
+| | |
+|---|---|
+| Version | *Chip's Challenge* for **Atari Lynx (USA, Europe)** |
+| Form | An unpacked ROM file of your own cartridge, usually **`.lnx`** |
+| Size | 131,136 bytes with `LYNX` header, or 131,072 bytes without |
+| Checksum | CRC32 `6A5F53ED`, calculated without the 64-byte header |
+| Does not work | Zipped files, changed ROMs, and the versions for Windows, DOS, Amiga, Atari ST, C64 or other systems |
+
+The program checks the file and tells you if it does not fit. This project does not provide ROM files and does not say
+where to get them. Please do not ask for them.
+
+### 2. A computer that fits
+
+| System | Requirements |
+|---|---|
+| **macOS** | macOS 10.13 or later (Intel), 11 or later (Apple silicon) |
+| **Steam Deck** | Nothing else, SDL2 is already there |
+| **Linux** | 64-bit Intel/AMD processor, SDL2, glibc 2.34 or later |
+| **Windows** | 64-bit Windows 10 version 1903 or later |
+
+The 3D view, the menu, the level map and saved games need OpenGL 3.3. Without it the game runs in the original graphics
+only, and the ROM must lie next to the program as `game.lnx`.
+
+### What you do not need
+
+- No Atari Lynx, no BIOS or boot ROM and no emulator
+- No tools and no building: that is only for people who want to change the program
+
+## Installing and starting
+
+Download the package for your system from the [releases page](https://github.com/DrkBnkl/chips-recomp/releases) and
+unpack it.
+
+| System | File | Start |
+|---|---|---|
+| macOS | `Chips-macOS.zip` | `Chips.app` |
+| Steam Deck, Linux | `Chips-Linux-SteamDeck.zip` | `chips` |
+| Windows | `Chips-Windows.zip` | `Chips.exe` |
+
+1. Start the program. It is not signed by a registered developer, so the system may block it the first time:
+   - macOS: System Settings > Privacy & Security > "Open Anyway"
+   - Windows: "More info" > "Run anyway"
+2. Drag your ROM file into the window. The program checks it and remembers it. Or put the file next to the program
+   as `game.lnx`.
+
+**Steam Deck, with artwork in the library:**
+
+1. Unpack the package in desktop mode and put your ROM next to the program as `game.lnx`.
+2. Quit Steam completely.
+3. Double-click `In-Steam-eintragen.sh` and choose "Execute in Terminal".
+4. Start Steam again. The game is listed under "Non-Steam". Do not move the folder afterwards.
+
+## Known limits
+
+- Not tested yet: a real Steam Deck, real gamepads, vibration, and the Steam script with a real Steam.
+- Windows: played under Wine only; on a real Windows machine only started without a ROM.
+- The story, the hints and the level names always appear in English, because they come from the ROM.
+- The translations have not been checked by native speakers.
 
 ## Controls
 
@@ -57,12 +150,25 @@ Everything is kept in the program's user folder: `fortschritt.txt` (progress), `
 
 Hidden extra: the password MAND starts a Mandelbrot explorer. The menu item "Title screen" leads back to the game.
 
+## Building it yourself
+
+Only needed if you want to change the program. The source code contains no game data either.
+
+- macOS: `brew install sdl2`, then `make`
+- Linux: C compiler and SDL2 development package, then `make`
+- Start: `./chips /path/to/chips.lnx`
+- `packaging/release.sh` (on Linux) and `packaging/release-on-mac.sh` (on a Mac) build packages for macOS and Linux/Steam Deck
+- Windows: `packaging/release-windows.sh` cross-compiles on a Mac; the GitHub workflow "Windows" builds the same program on a Windows machine
+
 ## Documentation
 
 [DOCUMENTATION.md](DOCUMENTATION.md) describes architecture, memory layout, file formats, testing, packaging and pitfalls.
 Third-party components: [THIRD_PARTY.md](THIRD_PARTY.md). Some comments and file names are in German.
 
-## Licence
+## Licence and trademarks
 
 [MIT](LICENSE) for the code of this project. It does not cover the original game, which is not included. Third-party
 components keep their own licences, see [THIRD_PARTY.md](THIRD_PARTY.md).
+
+This is an unofficial project, not affiliated with or endorsed by the rights holders. Names and trademarks belong to
+their owners.
