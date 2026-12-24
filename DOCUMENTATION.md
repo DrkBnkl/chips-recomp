@@ -304,6 +304,7 @@ CHIPS_TEST=test.txt SDL_AUDIODRIVER=dummy ASAN_OPTIONS=detect_leaks=0 xvfb-run .
 | Test | Result |
 |---|---|
 | Comparison with the original (this repository) | 149 level files, 0 with a deviation |
+| Windows program | under Wine: level 1 played with scripted input, saved automatically; on a Windows machine: built and started without a ROM |
 | Rewind (version 4.0) | 8 levels: map, figures, time and random state identical |
 | Memory check with ASan/UBSan (version 4.0) | menu, map, rewind and change of view without findings |
 | Linux package (version 4.0) | played with real key input, also with `--no-gl` |
