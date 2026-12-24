@@ -1,7 +1,7 @@
 # Chip's Challenge: project documentation
 
 Version 4.1. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
-Linux x86-64 / Steam Deck. Dependencies: SDL2, OpenGL 3.3 (optional).
+Linux x86-64 / Steam Deck, Windows 10 (1903+) x86-64. Dependencies: SDL2, OpenGL 3.3 (optional).
 
 **Contents:** [1 Summary](#1-summary) · [2 Principles](#2-principles) · [3 Features](#3-features) ·
 [4 Building and starting](#4-building-and-starting) · [5 Architecture](#5-architecture) ·
@@ -91,7 +91,8 @@ an argument). Otherwise the window asks for the file and remembers it. This does
 | `--frames N` | quit after N frames, unthrottled (self-test) |
 
 **User folder** (`SDL_GetPrefPath("chips-decomp","chips")`): macOS `~/Library/Application Support/chips-decomp/chips/`,
-Linux `~/.local/share/chips-decomp/chips/` (or under `$XDG_DATA_HOME`).
+Linux `~/.local/share/chips-decomp/chips/` (or under `$XDG_DATA_HOME`),
+Windows `%APPDATA%\chips-decomp\chips\`.
 
 ## 5 Architecture
 
@@ -322,6 +323,9 @@ SDL_INCLUDE=/path/sdl/include SDL_FRAMEWORK=/path/SDL2.framework RCODESIGN=/path
 - **On a Mac** `packaging/release-on-mac.sh new-folder` builds both packages. It takes `SDL2.framework` from an existing app given in
   `TEMPLATE` (for example one built by `release.sh`), signs with `SIGN` (otherwise ad hoc) and builds the Linux version with Apple's
   `container` in the image `IMAGE`, which must contain `x86_64-linux-gnu-gcc`. The service must be running (`container system start`).
+- **Windows:** `packaging/release-windows.sh new-folder` cross-compiles with mingw-w64 in Apple's `container`; the image is built from
+  `packaging/Containerfile.windows`. The workflow `.github/workflows/windows.yml` does the same on a Windows machine, by hand or for tags
+  `v*`. The manifest sets UTF-8 paths and sharp scaling. The program is not signed, so Windows warns on first start.
 - With an "Apple Development" certificate the signature contains the account's e-mail address. Do not distribute such packages.
 - The version is set in one place: `packaging/Info.plist` (`CFBundleShortVersionString`, `CFBundleVersion`).
 - The app is not notarised. On first start: Privacy & Security > "Open Anyway".

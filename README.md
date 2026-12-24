@@ -14,6 +14,7 @@ This is an unofficial project, not affiliated with or endorsed by the rights hol
 - Start: `./chips /path/to/chips.lnx` (or put the ROM next to it as `game.lnx`)
 - Or start without an argument and drag the ROM into the window
 - `packaging/release.sh` (on Linux) and `packaging/release-on-mac.sh` (on a Mac) build packages for macOS and Linux/Steam Deck
+- Windows: `packaging/release-windows.sh` cross-compiles on a Mac; the GitHub workflow "Windows" builds the same program on a Windows machine
 
 ## Controls
 
