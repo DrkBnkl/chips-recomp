@@ -64,4 +64,5 @@ Third-party components: [THIRD_PARTY.md](THIRD_PARTY.md). Some comments and file
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved. Third-party components keep their own licences.
+[MIT](LICENSE) for the code of this project. It does not cover the original game, which is not included. Third-party
+components keep their own licences, see [THIRD_PARTY.md](THIRD_PARTY.md).

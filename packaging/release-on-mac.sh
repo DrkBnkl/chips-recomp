@@ -22,7 +22,7 @@ APP="$OUT/mac/Chips.app"; mkdir "$OUT/mac"; ditto "$TEMPLATE" "$APP"
 cat "$TMP/chips" > "$APP/Contents/MacOS/chips"; cat packaging/Info.plist > "$APP/Contents/Info.plist"; cat packaging/icon.icns > "$APP/Contents/Resources/icon.icns"
 codesign -f --timestamp=none -s "$SIGN" "$APP/Contents/Frameworks/SDL2.framework/Versions/A"; codesign -f --timestamp=none -s "$SIGN" "$APP"
 codesign --verify --deep --strict "$APP"
-cp packaging/README-mac.txt "$OUT/mac/README.txt"; (cd "$OUT/mac" && zip -qry ../Chips-macOS.zip Chips.app README.txt)
+cp packaging/README-mac.txt "$OUT/mac/README.txt"; cp LICENSE "$OUT/mac/LICENSE.txt"; cp assets/OFL.txt "$OUT/mac/OFL-Fredoka.txt"; (cd "$OUT/mac" && zip -qry ../Chips-macOS.zip Chips.app README.txt LICENSE.txt OFL-Fredoka.txt)
 
 # --- Linux: SDL2 comes from the player's system, so a stand-in with the same names is enough for linking
 L="$OUT/linux/chips-linux"; mkdir -p "$L"; mkdir "$TMP/sdl"; cp "$INC"/*.h "$TMP/sdl/"
@@ -33,7 +33,7 @@ container run --rm --arch arm64 -v "$PWD:/src:ro" -v "$TMP/sdl:/sdl:ro" -v "$L:/
   $G-gcc -shared -fPIC -Wl,-soname,libSDL2-2.0.so.0 -o libSDL2-2.0.so.0 stub.c
   $G-gcc -o /out/chips *.o ./libSDL2-2.0.so.0 -lm; $G-strip /out/chips
   $G-objdump -p /out/chips | grep NEEDED; echo "glibc: $($G-objdump -T /out/chips | grep -o "GLIBC_[0-9.]*" | sort -Vu | tail -1)"'
-cp packaging/README-linux.txt "$L/README.txt"; cp packaging/In-Steam-eintragen.sh packaging/steam_eintragen.py "$L/"; chmod 755 "$L/chips" "$L/In-Steam-eintragen.sh"
+cp packaging/README-linux.txt "$L/README.txt"; cp LICENSE "$L/LICENSE.txt"; cp assets/OFL.txt "$L/OFL-Fredoka.txt"; cp packaging/In-Steam-eintragen.sh packaging/steam_eintragen.py "$L/"; chmod 755 "$L/chips" "$L/In-Steam-eintragen.sh"
 (cd "$OUT/linux" && zip -qr ../Chips-Linux-SteamDeck.zip chips-linux)
 # nothing of the game may be in the packages
 if find "$OUT" -iname '*.lnx' -o -iname '*.sav' | grep -q .; then echo "game data in the package!" >&2; exit 1; fi
