@@ -1,0 +1,16 @@
+# Nie Spieldaten oder daraus Erzeugtes einchecken
+*.lnx
+*.lyx
+*.sav
+fortschritt.txt
+settings.txt
+
+# Gebautes und fertige Pakete
+/chips
+build*/
+dist/
+/archiv/
+
+__pycache__/
+*.log
+.DS_Store
