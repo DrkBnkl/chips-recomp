@@ -1,6 +1,6 @@
 # Chip's Challenge: project documentation
 
-Version 4.1. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
+Version 4.1.1. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
 Linux x86-64 / Steam Deck, Windows 10 (1903+) x86-64. Dependencies: SDL2, OpenGL 3.3 (optional).
 
 **Contents:** [1 Summary](#1-summary) · [2 Principles](#2-principles) · [3 Features](#3-features) ·
