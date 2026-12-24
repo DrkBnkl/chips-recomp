@@ -104,7 +104,7 @@ unpack it.
 
 ## Known limits
 
-- Not tested yet: a real Steam Deck, real gamepads, vibration, and the Steam script with a real Steam.
+- Played on a real Steam Deck and with a gamepad. Not tested yet: vibration, and the Steam script with a real Steam.
 - Windows: played under Wine only; on a real Windows machine only started without a ROM.
 - The story, the hints and the level names always appear in English, because they come from the ROM.
 - The translations have not been checked by native speakers.

@@ -348,7 +348,7 @@ afterwards, or the entry points nowhere.
 
 ## 11 Open
 
-**Not covered by tests:** real Steam Deck, gamepad, vibration, sound by ear, Steam entry with a real Steam.
+**Played by hand:** real Steam Deck, gamepad. **Not covered by tests:** vibration, sound by ear, Steam entry with a real Steam.
 
 **Known limits**
 - The translations have not been proofread by native speakers.
