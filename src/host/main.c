@@ -219,7 +219,7 @@ static const u8 *load_rom(const char *path){
     return rom && crc32(rom,0x20000)==0x6A5F53ED ? rom : 0;
 }
 static const u8 *find_rom(const char *arg){
-    const u8 *rom; char p[2048]; char *base=SDL_GetBasePath(), *pref=SDL_GetPrefPath("chips-decomp","chips");
+    const u8 *rom; char p[2048]; char *base=SDL_GetBasePath(); const char *pref=data_dir();
     if (arg && (rom=load_rom(arg))) return rom;
     if (base) { snprintf(p,sizeof p,"%sgame.lnx",base); if ((rom=load_rom(p))) return rom; }
     if (base) { snprintf(p,sizeof p,"%s../../../game.lnx",base); if ((rom=load_rom(p))) return rom; }     /* beside Chips.app */
@@ -246,6 +246,7 @@ int main(int argc,char **argv){
         else if (!strcmp(argv[i],"--bilder") && i+1<argc) art=argv[++i];                 /* pictures for the Steam library */
         else if (argv[i][0]!='-') path=argv[i];
     }
+    const char *mode=getenv("RECOMPLAUNCHER_MODE"); if (mode && !strcmp(mode,"bigpicture")) options_full_once();
     SDL_SetHint(SDL_HINT_VIDEO_HIGHDPI_DISABLED,"0");
     if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_GAMECONTROLLER)) fail(SDL_GetError());
     Uint32 flags=SDL_WINDOW_RESIZABLE|SDL_WINDOW_ALLOW_HIGHDPI|(opt.full?SDL_WINDOW_FULLSCREEN_DESKTOP:0);

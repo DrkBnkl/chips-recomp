@@ -1,6 +1,6 @@
 # Chip's Challenge: project documentation
 
-Version 4.1.1. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
+Version 4.2.0. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
 Linux x86-64 / Steam Deck, Windows 10 (1903+) x86-64. Dependencies: SDL2, OpenGL 3.3 (optional).
 
 **Contents:** [1 Summary](#1-summary) · [2 Principles](#2-principles) · [3 Features](#3-features) ·
@@ -93,6 +93,10 @@ an argument). Otherwise the window asks for the file and remembers it. This does
 **User folder** (`SDL_GetPrefPath("chips-decomp","chips")`): macOS `~/Library/Application Support/chips-decomp/chips/`,
 Linux `~/.local/share/chips-decomp/chips/` (or under `$XDG_DATA_HOME`),
 Windows `%APPDATA%\chips-decomp\chips\`.
+If `RECOMPLAUNCHER_DATA` is set, that folder is used instead (`data_dir()` in `saves.c`).
+
+**RecompLauncher:** `recomplauncher.json` describes the ROM input, the start and the saved files; the packaging scripts copy it into every
+package. With `RECOMPLAUNCHER_MODE=bigpicture` the game starts in full screen for this start only, without changing the setting.
 
 ## 5 Architecture
 

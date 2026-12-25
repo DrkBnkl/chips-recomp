@@ -102,6 +102,10 @@ unpack it.
 3. Double-click `In-Steam-eintragen.sh` and choose "Execute in Terminal".
 4. Start Steam again. The game is listed under "Non-Steam". Do not move the folder afterwards.
 
+**With [RecompLauncher](https://recomplauncher.com):** the packages contain a `recomplauncher.json`. The launcher asks for your ROM
+file, checks it and starts the game with it. Progress and saved games then lie in the launcher's folder for the game
+(`recompdata`), not in the usual one; the two are separate.
+
 ## Known limits
 
 - Played on a real Steam Deck and with a gamepad. Not tested yet: vibration, and the Steam script with a real Steam.
@@ -145,7 +149,8 @@ Codes are no longer needed. A start menu appears after the title:
   The old codes can still be entered there.
 - **Save / load game**: three slots of your own besides the automatic one.
 
-Everything is kept in the program's user folder: `fortschritt.txt` (progress), `automatik.sav`, `stand1.sav` to `stand3.sav`,
+Everything is kept in the program's user folder (macOS: `~/Library/Application Support/chips-decomp/chips`, Linux:
+`~/.local/share/chips-decomp/chips`, Windows: `%APPDATA%\chips-decomp\chips`): `fortschritt.txt` (progress), `automatik.sav`, `stand1.sav` to `stand3.sav`,
 `settings.txt`. Saved games are images of the game's memory and therefore contain data from the ROM: do not pass them on.
 
 Hidden extra: the password MAND starts a Mandelbrot explorer. The menu item "Title screen" leads back to the game.

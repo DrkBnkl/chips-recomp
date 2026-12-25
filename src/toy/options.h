@@ -14,7 +14,7 @@ typedef struct {
 } Options;
 extern Options opt;
 enum { CMD_NONE, CMD_RESTART, CMD_TITLE, CMD_QUIT, CMD_NEW, CMD_CONTINUE, CMD_LEVEL, CMD_CODE, CMD_SAVE, CMD_LOAD };
-void options_load(void); void options_save(void);
+void options_load(void); void options_save(void); void options_full_once(void);
 void menu_open(int in_level); void menu_open_start(void); int menu_is_open(void); void menu_close(void);
 int  menu_event(const SDL_Event *e);       /* 1 = the menu used it */
 int  menu_command(void);                   /* what the player chose, once */

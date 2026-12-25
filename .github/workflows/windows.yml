@@ -26,7 +26,7 @@ jobs:
           SDL=/tmp/SDL2-2.30.11/x86_64-w64-mingw32; D=chips-windows; mkdir $D
           windres -I packaging packaging/chips.rc res.o
           gcc -std=gnu11 -O2 -I$SDL/include/SDL2 -o $D/Chips.exe src/host/*.c src/toy/*.c src/game/*.c res.o -L$SDL/lib -lmingw32 -lSDL2main -lSDL2 -lm -mwindows -static-libgcc
-          strip $D/Chips.exe; cp $SDL/bin/SDL2.dll $D/; cp packaging/README-windows.txt $D/README.txt; cp assets/OFL.txt $D/OFL-Fredoka.txt
+          strip $D/Chips.exe; cp $SDL/bin/SDL2.dll $D/; cp packaging/README-windows.txt $D/README.txt; cp assets/OFL.txt $D/OFL-Fredoka.txt; cp LICENSE $D/LICENSE.txt; cp recomplauncher.json $D/
           objdump -p $D/Chips.exe | grep "DLL Name"
       - name: Start once without a ROM
         shell: pwsh

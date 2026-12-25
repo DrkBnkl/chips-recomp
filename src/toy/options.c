@@ -15,7 +15,9 @@ static const struct { const char *name; int *v; int lo,hi; } fields[]={
  {"classic",&opt.classic,0,1},{"quality",&opt.quality,0,3},{"tilt",&opt.tilt,0,2},{"zoom",&opt.zoom,0,2},{"fullscreen",&opt.full,0,1},
  {"volume",&opt.volume,0,10},{"music",&opt.music,0,10},{"effects",&opt.effects,0,10},{"level",&opt.last_level,0,148},{"language",&opt.lang,0,N_LANG-1},{"speech",&opt.speech,0,N_LANG},{"vibration",&opt.rumble,0,1},{"version",&opt.version,0,99}};
 #define NF ((int)(sizeof fields/sizeof *fields))
-static const char *file_name(void){ static char p[1024]; if (!p[0]) { char *d=SDL_GetPrefPath("chips-decomp","chips"); if (!d) return 0; snprintf(p,sizeof p,"%ssettings.txt",d); SDL_free(d); } return p; }
+static const char *file_name(void){ static char p[1100]; const char *d=data_dir(); if (!d) return 0; snprintf(p,sizeof p,"%ssettings.txt",d); return p; }
+static int full_once;   /* full screen for this start only: not written to the file */
+void options_full_once(void){ if (!opt.full) opt.full=full_once=1; }
 static void use_language(void){ opt.lang=opt.speech?opt.speech-1:system_language(); }
 void options_load(void){
     opt=standard; opt.version=0; const char *n=file_name(); FILE *f=n?fopen(n,"r"):0; char k[32]; int v,i;
@@ -36,7 +38,7 @@ void options_load(void){
 }
 void options_save(void){
     const char *n=file_name(); FILE *f=n?fopen(n,"w"):0; if (!f) return;
-    for (int i=0;i<NF;i++) fprintf(f,"%s %d\n",fields[i].name,*fields[i].v);
+    for (int i=0;i<NF;i++) fprintf(f,"%s %d\n",fields[i].name,full_once&&fields[i].v==&opt.full?0:*fields[i].v);
     for (int i=0;i<N_ACT;i++) fprintf(f,"key%d %d\npad%d %d\n",i,opt.key[i],i,opt.pad[i]);
     fclose(f);
 }

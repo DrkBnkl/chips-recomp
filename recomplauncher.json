@@ -1,0 +1,23 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Chip's Challenge (Lynx)",
+  "repo": "DrkBnkl/chips-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Atari Lynx ROM of Chip's Challenge (USA, Europe), unpacked (.lnx).",
+      "help": "131,136 bytes with LYNX header or 131,072 without. Versions for Windows, DOS, Amiga or other systems do not work.",
+      "formats": [{ "type": "file", "extensions": ["lnx", "lyx", "bin"] }],
+      "dumps": [
+        { "name": "USA, Europe", "size": 131136, "crc32": "f45f784a" },
+        { "name": "USA, Europe (without header)", "size": 131072, "crc32": "6a5f53ed" }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["Chips.exe", "Chips.app", "chips"],
+    "args": ["{input:game}"]
+  },
+  "saves": ["{data}/fortschritt.txt", "{data}/*.sav", "{data}/settings.txt"]
+}

@@ -3,11 +3,20 @@
 #include "../game/game.h"
 #include <SDL.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 int reached; short best[N_LEVEL]; static SlotInfo info[N_SLOT]; static u8 image[0x10000]; static int image_ok;
 static const char magic[8]="CHIPSAV1";
-static const char *path_of(const char *name){ static char p[1100],dir[1024]; if (!dir[0]) { char *d=SDL_GetPrefPath("chips-decomp","chips"); if (!d) return 0; snprintf(dir,sizeof dir,"%s",d); SDL_free(d); } snprintf(p,sizeof p,"%s%s",dir,name); return p; }
+/* a launcher may name the folder (RecompLauncher does, and creates it); otherwise the system's usual place */
+const char *data_dir(void){
+    static char dir[1024]; if (dir[0]) return dir;
+    const char *e=getenv("RECOMPLAUNCHER_DATA");
+    if (e && *e && strlen(e)<sizeof dir-1) { char last=e[strlen(e)-1]; snprintf(dir,sizeof dir,"%s%s",e,last=='/'||last=='\\'?"":"/"); return dir; }
+    char *d=SDL_GetPrefPath("chips-decomp","chips"); if (!d) return 0;
+    snprintf(dir,sizeof dir,"%s",d); SDL_free(d); return dir;
+}
+static const char *path_of(const char *name){ static char p[1100]; const char *d=data_dir(); if (!d) return 0; snprintf(p,sizeof p,"%s%s",d,name); return p; }
 /* write beside the old file first, so that a crash never leaves half a file */
 static FILE *begin(const char *name){ char t[40]; snprintf(t,sizeof t,"%s.neu",name); const char *p=path_of(t); return p?fopen(p,"wb"):0; }
 static int commit(FILE *f,const char *name){
