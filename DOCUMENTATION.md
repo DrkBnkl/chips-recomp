@@ -1,6 +1,6 @@
 # Chip's Challenge: project documentation
 
-Version 4.2.1. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
+Version 4.2.2. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
 Linux x86-64 / Steam Deck, Windows 10 (1903+) x86-64. Dependencies: SDL2, OpenGL 3.3 (optional).
 
 **Contents:** [1 Summary](#1-summary) · [2 Principles](#2-principles) · [3 Features](#3-features) ·
@@ -98,6 +98,8 @@ If `RECOMPLAUNCHER_DATA` is set, that folder is used instead (`data_dir()` in `s
 
 **RecompLauncher:** `recomplauncher.json` describes the ROM input, the start and the saved files; the packaging scripts copy it into every
 package. With `RECOMPLAUNCHER_MODE=bigpicture` the game starts in full screen for this start only, without changing the setting.
+`AppRun` is the last entry of `start.program`: the launcher starts the unpacked AppImage, and its website looks for the listed
+names inside the image. Without the entry its check reports the Linux package as faulty (seen with another project, which passed with it).
 
 ## 5 Architecture
 

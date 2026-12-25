@@ -16,7 +16,7 @@
     }
   ],
   "start": {
-    "program": ["Chips.exe", "Chips.app", "Chips-Linux-x86_64.AppImage"],
+    "program": ["Chips.exe", "Chips.app", "Chips-Linux-x86_64.AppImage", "AppRun"],
     "args": ["{input:game}"]
   },
   "saves": ["{data}/fortschritt.txt", "{data}/*.sav", "{data}/settings.txt"],
