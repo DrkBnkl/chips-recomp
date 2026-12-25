@@ -1,0 +1,15 @@
+# Builds the Linux AppImage (x86-64). An old Ubuntu on purpose: the program then also runs on older systems.
+# SDL2 is built here with all its back ends; it loads X11, Wayland, sound and so on from the player's system when it starts.
+FROM ubuntu:22.04
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc make pkg-config curl ca-certificates binutils squashfs-tools file \
+    libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev libxss-dev libxkbcommon-dev \
+    libwayland-dev wayland-protocols libdrm-dev libgbm-dev libgl1-mesa-dev libegl1-mesa-dev libgles2-mesa-dev \
+    libasound2-dev libpulse-dev libdbus-1-dev libudev-dev \
+    && rm -rf /var/lib/apt/lists/*
+RUN set -e; cd /tmp; curl -fsSLO https://github.com/libsdl-org/SDL/releases/download/release-2.30.11/SDL2-2.30.11.tar.gz; \
+    echo "8b8d4aef2038533da814965220f88f77d60dfa0f32685f80ead65e501337da7f  SDL2-2.30.11.tar.gz" | sha256sum -c; \
+    tar xf SDL2-2.30.11.tar.gz; cd SDL2-2.30.11; ./configure --prefix=/opt/sdl2 --disable-static --disable-rpath > /dev/null; \
+    make -j4 > /dev/null; make install > /dev/null; cp LICENSE.txt /opt/sdl2/; rm -rf /tmp/SDL2*
+RUN curl -fsSL -o /opt/runtime https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64 \
+    && echo "2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d  /opt/runtime" | sha256sum -c

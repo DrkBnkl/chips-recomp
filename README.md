@@ -38,7 +38,7 @@ games, rewind and more. The whole game was rewritten as readable C: no translate
 
 - Menus and short messages in German, English, French, Spanish and Italian
 - Keys and gamepad buttons can be changed; vibration
-- On Linux and the Steam Deck: a script that adds the game to Steam, with artwork made from your ROM
+- On Linux and the Steam Deck: one command adds the game to Steam, with artwork made from your ROM
 
 ### What stays the same
 
@@ -66,8 +66,8 @@ where to get them. Please do not ask for them.
 | System | Requirements |
 |---|---|
 | **macOS** | macOS 10.13 or later (Intel), 11 or later (Apple silicon) |
-| **Steam Deck** | Nothing else, SDL2 is already there |
-| **Linux** | 64-bit Intel/AMD processor, SDL2, glibc 2.34 or later |
+| **Steam Deck** | Nothing else |
+| **Linux** | 64-bit Intel/AMD processor, glibc 2.34 or later (from about 2022). SDL2 is included |
 | **Windows** | 64-bit Windows 10 version 1903 or later |
 
 The 3D view, the menu, the level map and saved games need OpenGL 3.3. Without it the game runs in the original graphics
@@ -80,27 +80,28 @@ only, and the ROM must lie next to the program as `game.lnx`.
 
 ## Installing and starting
 
-Download the package for your system from the [releases page](https://github.com/DrkBnkl/chips-recomp/releases) and
-unpack it.
+Download the package for your system from the [releases page](https://github.com/DrkBnkl/chips-recomp/releases). Unpack
+the zip files; the AppImage is the program itself.
 
 | System | File | Start |
 |---|---|---|
 | macOS | `Chips-macOS.zip` | `Chips.app` |
-| Steam Deck, Linux | `Chips-Linux-SteamDeck.zip` | `chips` |
+| Steam Deck, Linux | `Chips-Linux-x86_64.AppImage` | the file itself, once it is marked as executable |
 | Windows | `Chips-Windows.zip` | `Chips.exe` |
 
 1. Start the program. It is not signed by a registered developer, so the system may block it the first time:
    - macOS: System Settings > Privacy & Security > "Open Anyway"
    - Windows: "More info" > "Run anyway"
+   - Linux: right-click > Properties > Permissions > "Is executable", or `chmod +x Chips-Linux-x86_64.AppImage`
 2. Drag your ROM file into the window. The program checks it and remembers it. Or put the file next to the program
    as `game.lnx`.
 
 **Steam Deck, with artwork in the library:**
 
-1. Unpack the package in desktop mode and put your ROM next to the program as `game.lnx`.
+1. In desktop mode, put the AppImage where it is to stay, and your ROM next to it as `game.lnx`.
 2. Quit Steam completely.
-3. Double-click `In-Steam-eintragen.sh` and choose "Execute in Terminal".
-4. Start Steam again. The game is listed under "Non-Steam". Do not move the folder afterwards.
+3. Open a terminal in that folder and run `./Chips-Linux-x86_64.AppImage --steam`
+4. Start Steam again. The game is listed under "Non-Steam". Do not move or rename the AppImage afterwards.
 
 **With [RecompLauncher](https://recomplauncher.com):** the packages contain a `recomplauncher.json`. The launcher asks for your ROM
 file, checks it and starts the game with it. Progress and saved games then lie in the launcher's folder for the game
@@ -108,7 +109,7 @@ file, checks it and starts the game with it. Progress and saved games then lie i
 
 ## Known limits
 
-- Played on a real Steam Deck and with a gamepad. Not tested yet: vibration, and the Steam script with a real Steam.
+- Played on a real Steam Deck and with a gamepad. Not tested yet: vibration, and `--steam` with a real Steam.
 - Windows: played under Wine only; on a real Windows machine only started without a ROM.
 - The story, the hints and the level names always appear in English, because they come from the ROM.
 - The translations have not been checked by native speakers.
@@ -162,7 +163,8 @@ Only needed if you want to change the program. The source code contains no game 
 - macOS: `brew install sdl2`, then `make`
 - Linux: C compiler and SDL2 development package, then `make`
 - Start: `./chips /path/to/chips.lnx`
-- `packaging/release.sh` (on Linux) and `packaging/release-on-mac.sh` (on a Mac) build packages for macOS and Linux/Steam Deck
+- `packaging/release-linux.sh` builds the AppImage in a container (on Linux or a Mac)
+- `packaging/release.sh` (on Linux) and `packaging/release-on-mac.sh` (on a Mac) build the macOS app and the AppImage
 - Windows: `packaging/release-windows.sh` cross-compiles on a Mac; the GitHub workflow "Windows" builds the same program on a Windows machine
 
 ## Documentation

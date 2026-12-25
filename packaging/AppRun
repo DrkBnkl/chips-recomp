@@ -1,0 +1,5 @@
+#!/bin/sh
+# Start of the AppImage. Works mounted and unpacked, from any folder.
+here=$(dirname "$(readlink -f "$0")")
+if [ "$1" = "--steam" ]; then shift; exec python3 "$here/usr/share/chips/steam_eintragen.py" "$@"; fi
+exec "$here/usr/bin/chips" "$@"

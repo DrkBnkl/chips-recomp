@@ -1,6 +1,6 @@
 # Chip's Challenge: project documentation
 
-Version 4.2.0. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
+Version 4.2.1. C (gnu11), plus Python 3 and Bash for testing and packaging. Platforms: macOS (10.13+ Intel, 11+ Apple Silicon),
 Linux x86-64 / Steam Deck, Windows 10 (1903+) x86-64. Dependencies: SDL2, OpenGL 3.3 (optional).
 
 **Contents:** [1 Summary](#1-summary) · [2 Principles](#2-principles) · [3 Features](#3-features) ·
@@ -55,7 +55,7 @@ Pause + restart leads to the title, pause + music turns the picture (original gr
 - **Languages:** German, English, French, Spanish, Italian for menus and short messages. Default "Automatic": main language of
   the system, otherwise English. Story, hints and level names stay in English, from the ROM.
 - **Effects:** level build-up, splashes, sparks, glow, vibration.
-- **Steam:** artwork made from the user's ROM and a script for Linux that adds the game to the library.
+- **Steam:** artwork made from the user's ROM and `--steam` in the AppImage, which adds the game to the library.
 
 ### Deliberate deviations from the original
 
@@ -79,7 +79,7 @@ make
 **Matching ROM:** Chip's Challenge (USA, Europe), 131136 bytes with `LYNX` header (64 bytes) or 131072 bytes without.
 CRC32 of the data without header: `6A5F53ED`. Other versions are rejected.
 
-**Search order:** argument, `game.lnx` next to the program, `game.lnx` next to `Chips.app`, `game.lnx` in the user folder (only without
+**Search order:** argument, `game.lnx` next to the program, next to the AppImage, next to `Chips.app`, `game.lnx` in the user folder (only without
 an argument). Otherwise the window asks for the file and remembers it. This does not exist with `--no-gl`.
 
 | Option | Effect |
@@ -88,6 +88,7 @@ an argument). Otherwise the window asks for the file and remembers it. This does
 | `--fullscreen` | start in full screen |
 | `--no-gl` | without OpenGL, and so without 3D, menu, map and saved games |
 | `--bilder FOLDER` | create the Steam artwork and quit |
+| `--steam` | only as the first argument of the AppImage: add the game to Steam |
 | `--frames N` | quit after N frames, unthrottled (self-test) |
 
 **User folder** (`SDL_GetPrefPath("chips-decomp","chips")`): macOS `~/Library/Application Support/chips-decomp/chips/`,
@@ -324,10 +325,14 @@ SDL_INCLUDE=/path/sdl/include SDL_FRAMEWORK=/path/SDL2.framework RCODESIGN=/path
 
 - Needed: `python3 -m ziglang` (Mac compiler), SDL2 headers, `SDL2.framework` from the official `.dmg` (used: 2.30.11),
   `rcodesign` (used: 0.29.0).
-- Result: `Chips-macOS.zip` (universal app, signed ad hoc) and `Chips-Linux-SteamDeck.zip`.
+- Result: `Chips-macOS.zip` (universal app, signed ad hoc) and `Chips-Linux-x86_64.AppImage`.
+- **AppImage:** `packaging/release-linux.sh new-folder` builds it alone, with Apple's `container`, podman or docker; the image is built from
+  `packaging/Containerfile.linux` (Ubuntu 22.04, so glibc 2.34 is enough). It contains SDL2 2.30.11, found through an rpath, and
+  `recomplauncher.json` at its root. X11, Wayland, sound and OpenGL come from the player's system. It also runs unpacked
+  (`--appimage-extract`, then `squashfs-root/AppRun`), which is how RecompLauncher starts it.
 - **On a Mac** `packaging/release-on-mac.sh new-folder` builds both packages. It takes `SDL2.framework` from an existing app given in
-  `TEMPLATE` (for example one built by `release.sh`), signs with `SIGN` (otherwise ad hoc) and builds the Linux version with Apple's
-  `container` in the image `IMAGE`, which must contain `x86_64-linux-gnu-gcc`. The service must be running (`container system start`).
+  `TEMPLATE` (for example one built by `release.sh`), signs with `SIGN` (otherwise ad hoc) and builds the AppImage with
+  `release-linux.sh`.
 - **Windows:** `packaging/release-windows.sh new-folder` cross-compiles with mingw-w64 in Apple's `container`; the image is built from
   `packaging/Containerfile.windows`. The workflow `.github/workflows/windows.yml` does the same on a Windows machine, by hand or for tags
   `v*`. The manifest sets UTF-8 paths and sharp scaling. The program is not signed, so Windows warns on first start.
@@ -335,8 +340,8 @@ SDL_INCLUDE=/path/sdl/include SDL_FRAMEWORK=/path/SDL2.framework RCODESIGN=/path
 - The version is set in one place: `packaging/Info.plist` (`CFBundleShortVersionString`, `CFBundleVersion`).
 - The app is not notarised. On first start: Privacy & Security > "Open Anyway".
 
-**Steam (Linux):** put the ROM next to the program as `game.lnx`, quit Steam, run `In-Steam-eintragen.sh`, start Steam. The script adds to
-`shortcuts.vdf`, first saves `shortcuts.vdf.vor-chips` and copies five pictures to `config/grid/`. Do not move the program folder
+**Steam (Linux):** put the ROM next to the AppImage as `game.lnx`, quit Steam, run the AppImage with `--steam`, start Steam. It adds to
+`shortcuts.vdf`, first saves `shortcuts.vdf.vor-chips` and copies five pictures to `config/grid/`. Do not move the AppImage
 afterwards, or the entry points nowhere.
 
 ## 10 Pitfalls
@@ -346,7 +351,7 @@ afterwards, or the entry points nowhere.
 - `src/toy/` must never change `ram`. That is why `show_restored()` in `main.c` saves the memory.
 - Add new files in `src/host/` to `REST` (program only) or `HOST` (also testing) in the `Makefile`. `release.sh` takes all of them.
 - New functions in `plat.h` need a replacement in `verify/native.c`.
-- Avoid `fmodf` in Linux packages: it can require a newer glibc. Check with `objdump -T chips | grep GLIBC`.
+- Build the Linux program on an old system: a newer one can raise the required glibc unnoticed. `release-linux.sh` prints the version.
 - Restarting needs 20 held frames. At a very low frame rate this takes correspondingly long.
 - `font.h` is generated; the generating script is not part of the repository.
 
@@ -357,4 +362,4 @@ afterwards, or the entry points nowhere.
 **Known limits**
 - The translations have not been proofread by native speakers.
 - The side bar in original graphics stays English, because it is a picture from the ROM.
-- The Steam script exists only for Linux.
+- `--steam` exists only on Linux.

@@ -16,8 +16,13 @@
     }
   ],
   "start": {
-    "program": ["Chips.exe", "Chips.app", "chips"],
+    "program": ["Chips.exe", "Chips.app", "Chips-Linux-x86_64.AppImage"],
     "args": ["{input:game}"]
   },
-  "saves": ["{data}/fortschritt.txt", "{data}/*.sav", "{data}/settings.txt"]
+  "saves": ["{data}/fortschritt.txt", "{data}/*.sav", "{data}/settings.txt"],
+  "system": {
+    "windows": { "version": "10.0.18362", "graphics": { "opengl": "3.3" } },
+    "linux": { "glibc": "2.34", "graphics": { "opengl": "3.3" } },
+    "macos": { "version": "10.13", "graphics": { "opengl": "3.3" } }
+  }
 }

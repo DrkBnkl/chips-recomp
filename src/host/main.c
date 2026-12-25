@@ -222,6 +222,8 @@ static const u8 *find_rom(const char *arg){
     const u8 *rom; char p[2048]; char *base=SDL_GetBasePath(); const char *pref=data_dir();
     if (arg && (rom=load_rom(arg))) return rom;
     if (base) { snprintf(p,sizeof p,"%sgame.lnx",base); if ((rom=load_rom(p))) return rom; }
+    const char *image=getenv("APPIMAGE"), *cut=image?strrchr(image,'/'):0;
+    if (cut) { snprintf(p,sizeof p,"%.*s/game.lnx",(int)(cut-image),image); if ((rom=load_rom(p))) return rom; }                 /* beside the AppImage */
     if (base) { snprintf(p,sizeof p,"%s../../../game.lnx",base); if ((rom=load_rom(p))) return rom; }     /* beside Chips.app */
     if (pref) { snprintf(p,sizeof p,"%sgame.lnx",pref); if (!arg && (rom=load_rom(p))) return rom; }
     if (!toy || (SDL_GetWindowFlags(win)&SDL_WINDOW_HIDDEN)) return 0;

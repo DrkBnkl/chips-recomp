@@ -2,8 +2,11 @@
 shortcuts.vdf bleibt eine Sicherung (shortcuts.vdf.vor-chips) im selben Ordner."""
 import glob, os, shutil, struct, subprocess, sys, tempfile, zlib
 NAME = "Chip's Challenge"
-HERE = os.path.dirname(os.path.abspath(__file__)); EXE = os.path.join(HERE, "chips")
 HOME = os.path.expanduser("~")
+INSIDE = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "bin", "chips")   # makes the pictures
+EXE = os.environ.get("APPIMAGE") or os.path.realpath(os.path.join(os.path.dirname(INSIDE), "..", "..", "AppRun"))   # what Steam starts
+HERE = os.path.dirname(EXE)
+ICON = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(HOME, ".local/share"), "chips-decomp", "chips", "steam-symbol.png")
 
 def parse(data):
     """Binaeres VDF -> verschachtelte Liste [(Typ, Name, Wert)]."""
@@ -33,7 +36,7 @@ def build(tree):
 
 def entry(appid):
     s = lambda k, v: (1, k, v.encode()); n = lambda k, v: (2, k, struct.pack("<I", v))
-    return [n(b"appid", appid), s(b"AppName", NAME), s(b"Exe", '"%s"' % EXE), s(b"StartDir", '"%s"' % HERE), s(b"icon", os.path.join(HERE, "steam-symbol.png")),
+    return [n(b"appid", appid), s(b"AppName", NAME), s(b"Exe", '"%s"' % EXE), s(b"StartDir", '"%s"' % HERE), s(b"icon", ICON),
             s(b"ShortcutPath", ""), s(b"LaunchOptions", "--fullscreen"), n(b"IsHidden", 0), n(b"AllowDesktopConfig", 1), n(b"AllowOverlay", 1), n(b"OpenVR", 0),
             n(b"Devkit", 0), s(b"DevkitGameID", ""), n(b"DevkitOverrideAppID", 0), n(b"LastPlayTime", 0), s(b"FlatpakAppID", ""), (0, b"tags", [])]
 
@@ -42,13 +45,13 @@ def main():
     for base in (".steam/steam", ".local/share/Steam", ".var/app/com.valvesoftware.Steam/.local/share/Steam", ".steam/root"):
         for d in glob.glob(os.path.join(HOME, base, "userdata", "[1-9]*", "config")): users[os.path.realpath(d)] = 1
     if not users: print("Steam wurde nicht gefunden. / Steam not found."); return 1
-    if not os.environ.get("CHIPS_TEST_STEAM") and subprocess.run(["pgrep", "-x", "steam"], stdout=subprocess.DEVNULL).returncode == 0:
+    if not os.environ.get("CHIPS_TEST_STEAM") and shutil.which("pgrep") and subprocess.run(["pgrep", "-x", "steam"], stdout=subprocess.DEVNULL).returncode == 0:
         print("Bitte Steam zuerst ganz beenden (Steam > Beenden) und dann noch einmal starten.\nPlease quit Steam completely first, then run this again."); return 1
     with tempfile.TemporaryDirectory() as tmp:
         rom = [os.path.abspath(a) for a in sys.argv[1:2]]
-        if subprocess.run([EXE, "--bilder", tmp] + rom).returncode:
-            print("Das ROM fehlt noch: Leg es als game.lnx neben das Programm oder starte das Spiel einmal\nund zieh die Datei ins Fenster. / Put the ROM next to the program as game.lnx first."); return 1
-        shutil.copy(os.path.join(tmp, "symbol.png"), os.path.join(HERE, "steam-symbol.png"))
+        if subprocess.run([INSIDE, "--bilder", tmp] + rom).returncode:
+            print("Das ROM fehlt noch: Leg es als game.lnx neben das AppImage oder starte das Spiel einmal\nund zieh die Datei ins Fenster. / Put the ROM next to the AppImage as game.lnx first."); return 1
+        os.makedirs(os.path.dirname(ICON), exist_ok=True); shutil.copy(os.path.join(tmp, "symbol.png"), ICON)
         for config in users:
             path = os.path.join(config, "shortcuts.vdf"); old = open(path, "rb").read() if os.path.exists(path) else b""
             try:

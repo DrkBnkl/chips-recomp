@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Chip's Challenge
+Comment=Native port of the Atari Lynx game
+Exec=chips %f
+Icon=chips
+Categories=Game;LogicGame;
+Terminal=false
