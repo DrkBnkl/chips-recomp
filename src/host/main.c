@@ -279,7 +279,7 @@ int main(int argc,char **argv){
     SDL_ShowCursor(SDL_DISABLE);
     SDL_AudioSpec want={0}; want.freq=SYNTH_RATE; want.format=AUDIO_S16SYS; want.channels=2; want.samples=512;
     dev=SDL_OpenAudioDevice(0,0,&want,0,0); if (dev) SDL_PauseAudioDevice(dev,0);
-    system_init(rom);
+    system_init(rom); apply_options();         /* the volume counts from the first sound on */
     if (!toy || opt.classic) { show_boot_picture(); for (int i=0;i<180 && !buttons;i++) wait_vblank(); }
     game_main();
     return 0;

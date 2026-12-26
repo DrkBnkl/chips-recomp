@@ -20,8 +20,9 @@ static int full_once;   /* full screen for this start only: not written to the f
 void options_full_once(void){ if (!opt.full) opt.full=full_once=1; }
 static void use_language(void){ opt.lang=opt.speech?opt.speech-1:system_language(); }
 void options_load(void){
-    opt=standard; opt.version=0; const char *n=file_name(); FILE *f=n?fopen(n,"r"):0; char k[32]; int v,i;
-    while (f && fscanf(f,"%31s %d",k,&v)==2){
+    opt=standard; opt.version=0; const char *n=file_name(); FILE *f=n?fopen(n,"r"):0; char k[32],line[200]; int v,i;
+    while (f && fgets(line,sizeof line,f)){
+        if (sscanf(line,"%31s %d",k,&v)!=2) continue;      /* a damaged line does not cost the ones after it */
         for (i=0;i<NF;i++) if (!strcmp(k,fields[i].name) && v>=fields[i].lo && v<=fields[i].hi) *fields[i].v=v;
         if (sscanf(k,"key%d",&i)==1 && i>=0 && i<N_ACT && v>0 && v<SDL_NUM_SCANCODES) opt.key[i]=v;
         if (sscanf(k,"pad%d",&i)==1 && i>=0 && i<N_ACT && v>=0 && v<SDL_CONTROLLER_BUTTON_MAX) opt.pad[i]=v;
